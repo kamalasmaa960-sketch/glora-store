@@ -1,0 +1,12 @@
+name = "glora-store"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+STORE_NAME = "جلورا ستور"
+
+# قاعدة البيانات D1: الاسم glora-store-db
+# الربط نفسه بيتعمل من إعدادات الـ Worker: Settings > Bindings > D1 database باسم DB
+[[d1_databases]]
+binding = "DB"
+database_name = "glora-store-db"
