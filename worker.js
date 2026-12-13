@@ -167,12 +167,15 @@ body.shop .bottombar{display:none}
  body.shop .bottombar .fab .pill{position:absolute;top:2px;left:6px;background:#E23A3A;color:#fff;border-radius:999px;font-size:10px;padding:1px 6px}
 }
 /* ---- المتاجر وتتبع الطلب ---- */
-.shopsrow{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;margin:-4px 0 16px;scrollbar-width:none}
+.shopsrow{display:flex;gap:12px;overflow-x:auto;padding:2px 0 10px;margin:-2px 0 18px;scrollbar-width:none;scroll-snap-type:x proximity}
 .shopsrow::-webkit-scrollbar{display:none}
-.shopcard{flex:0 0 86px;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center}
-.shopcard .sic{width:86px;height:86px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #EDD3F3;box-shadow:0 6px 16px #36044B1f;display:flex;align-items:center;justify-content:center;color:#851CA2}
-.shopcard .sic img{width:100%;height:100%;object-fit:cover;display:block}
-.shopcard b{font-size:12px;font-weight:800;color:#36044B;line-height:1.3;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shopcard{flex:0 0 152px;display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;text-align:center;scroll-snap-align:start}
+.shopcard .sic{position:relative;width:152px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid #EDD3F3;box-shadow:0 10px 22px #36044B26;display:flex;align-items:center;justify-content:center;color:#851CA2;transition:transform .15s,box-shadow .15s}
+.shopcard:hover .sic,.shopcard:active .sic{transform:translateY(-3px);box-shadow:0 16px 30px #36044B3d}
+.shopcard .sic img{width:100%;height:100%;display:block}
+.shopcard .sic:after{content:"‹";position:absolute;left:9px;bottom:9px;width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#FDEBC0,#E3AE4E);color:#3B0752;font-size:19px;font-weight:800;line-height:28px;text-align:center;box-shadow:0 3px 8px #00000040}
+.shopcard b{font-size:15px;font-weight:800;color:#36044B;line-height:1.35;max-width:152px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shopcard .sic-ph{font-size:40px;line-height:1}
 .shophead{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #EDD3F3;border-radius:20px;padding:14px;margin:0 0 16px;box-shadow:0 8px 20px #36044B1a}
 .shophead .shimg{width:84px;height:84px;border-radius:18px;object-fit:cover;flex:none;border:1px solid #EDD3F3}
 .shophead h1{margin:0 0 10px;font-size:22px;color:#36044B}
@@ -191,6 +194,14 @@ body.shop .bottombar{display:none}
 .ostep li.now i{border-color:var(--primary);box-shadow:0 0 0 4px #5b3df522}
 .ostep li.now i:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--primary)}
 .ostep-fin{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 14px;border-radius:var(--radius);border:1px solid;font-weight:800;font-size:14px}
+/* معاينة الصورة في لوحة التحكم */
+.imgprev{width:96px;height:96px;border-radius:10px;border:1px dashed #cbd5e1;background:#f8fafc;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:8px 0 6px}
+.imgprev img{width:100%;height:100%;object-fit:cover;display:block}
+.imgprev span{font-size:11px;color:#94a3b8;text-align:center;padding:0 6px;line-height:1.4}
+/* رجوع للموقع في لوحة التحكم */
+.side .backsite{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FDEBC0,#E3AE4E);color:#3B0752;font-weight:800;border-radius:12px;padding:10px 12px;margin:10px 0 8px;text-decoration:none;box-shadow:0 4px 10px #00000024;font-size:14px}
+.side .backsite:hover{filter:brightness(1.05)}
+.side .backsite b{font-size:17px;line-height:1}
 `;
 const CSS = ":root{--primary:#5b3df5;--bg:#f6f7fb;--head:#fff;--text:#1f2430;--radius:12px}\n*{box-sizing:border-box}\nbody{margin:0;font-family:\"Segoe UI\",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-text-size-adjust:100%}\na{color:var(--primary);text-decoration:none}\nimg{max-width:100%}\n.ic{vertical-align:middle;flex:none}\n.wrap{max-width:1180px;margin:0 auto;padding:20px 16px}\n.muted{color:#6b7280;font-size:14px}\nh2{margin:6px 0 16px;font-size:26px}h3{margin:4px 0 12px}h4{margin:0 0 8px;font-size:17px}\n/* header */\n.top{background:var(--head);border-bottom:1px solid #0000000f;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0000000a}\n.bar{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px}\n.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--primary);white-space:nowrap}\n.logo{height:38px;width:auto;border-radius:8px}\n.search{display:flex;flex:1;max-width:520px;margin:0 auto}\n.search input{border-radius:0 999px 999px 0;border-left:0;padding-right:18px}\n.search button{border-radius:999px 0 0 999px;padding:0 18px}\n.nav{display:flex;gap:6px;margin-right:auto}\n.nav a{display:flex;align-items:center;gap:6px;color:var(--text);padding:8px 12px;border-radius:999px;font-size:15px;position:relative}\n.nav a:hover{background:#0000000a}\n.pill{background:var(--primary);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;line-height:20px;text-align:center;padding:0 5px}\n/* forms */\ninput,textarea,select{width:100%;padding:11px 12px;border:1px solid #d8dbe6;border-radius:var(--radius);font:inherit;background:#fff;color:var(--text)}\ninput:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}\ninput[type=color]{padding:2px;height:44px}\nlabel{display:block;margin:12px 0 5px;font-weight:600;font-size:15px}\nbutton,.btn{background:var(--primary);color:#fff;border:0;padding:11px 20px;border-radius:var(--radius);cursor:pointer;font:inherit;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s,transform .05s}\nbutton:hover,.btn:hover{filter:brightness(1.08)}button:active,.btn:active{transform:translateY(1px)}\n.btn.gray,button.gray{background:#64748b}.btn.red,button.red{background:#dc2626}.btn.sm,button.sm{padding:6px 14px;font-size:14px;border-radius:calc(var(--radius) - 2px)}\n.btn.light{background:#fff;color:var(--primary);border:1px solid var(--primary)}\n/* hero */\n.hero{background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 55%,#000));color:#fff;border-radius:calc(var(--radius) + 6px);padding:38px 30px;margin-bottom:22px;position:relative;overflow:hidden}\n.hero:after{content:\"\";position:absolute;left:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:#ffffff1c}\n.hero h1{margin:0 0 8px;font-size:34px;line-height:1.3}.hero p{margin:0 0 18px;font-size:18px;opacity:.92;max-width:560px}\n.hero .btn{background:#fff;color:var(--primary)}\n/* products */\n.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}\n.chip{background:#fff;border:1px solid #e2e5ee;border-radius:999px;padding:6px 16px;color:var(--text);font-size:15px}.chip.on{background:var(--primary);color:#fff;border-color:var(--primary)}\n.sec-title{display:flex;align-items:center;justify-content:space-between;margin:8px 0 12px}\n.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}\n.card{background:#fff;border-radius:var(--radius);box-shadow:0 1px 3px #0000001a;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;position:relative}\n.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #00000018}\n.card .im{display:block;aspect-ratio:1/1;background:#eceef6;overflow:hidden}\n.card .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.card:hover .im img{transform:scale(1.04)}\n.card .b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}\n.card .nm{color:var(--text);font-weight:700;line-height:1.4}\n.card .b form{margin-top:auto}.card .b button{width:100%}\n.price{font-weight:800;color:#0a8f5a;font-size:18px}\n.ribbon{position:absolute;top:10px;right:10px;background:#111827cc;color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;z-index:2}\n.pd{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;background:#fff;border-radius:calc(var(--radius) + 4px);padding:22px;box-shadow:0 1px 3px #0000001a}\n.pd .pic img{width:100%;border-radius:var(--radius);display:block}\n.pd h1{margin:0 0 6px;font-size:28px}.pd .price{font-size:28px}.crumbs{font-size:14px;margin-bottom:10px;color:#6b7280}\n.stock-ok{color:#0a8f5a;font-weight:600}.stock-no{color:#dc2626;font-weight:600}\n.qty{display:flex;gap:10px;align-items:center;margin:14px 0}.qty input{width:90px}\n.chips+.banner{margin-top:0}\n/* misc blocks */\n.notice{background:#e8f7ee;border:1px solid #b6e3c7;padding:11px 16px;border-radius:var(--radius);margin-bottom:16px}.err{background:#fdecec;border-color:#f3b5b5}\ntable{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 1px 3px #0000001a}\nth,td{padding:12px;border-bottom:1px solid #eef0f6;text-align:right;vertical-align:middle}th{background:#f3f4fa;font-size:14px;color:#475569}\n.box{background:#fff;border-radius:calc(var(--radius) + 2px);padding:20px;box-shadow:0 1px 3px #0000001a;margin-bottom:18px}\n.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}\n.thumb{width:54px;height:54px;object-fit:cover;border-radius:10px}\n.badge{padding:3px 12px;border-radius:999px;background:#eef0f6;font-size:13px;font-weight:600}\n.tbl-wrap{overflow-x:auto}.narrow{max-width:440px;margin:40px auto}\n.banner{padding:13px 18px;text-align:center;font-weight:700;margin:0 0 16px;border-radius:var(--radius)}\nbody>.banner{border-radius:0;margin:0}\n.pay{border:1px dashed #bbb;border-radius:10px;padding:8px 12px;margin:6px 0;background:#fafafa}\n/* footer + contact buttons */\n.foot{background:#0f172a;color:#cbd5e1;margin-top:40px;padding:34px 16px 18px}\n.foot .muted{color:#94a3b8}.foot h4{color:#fff}\n.fgrid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}\n.cbtns{display:flex;flex-wrap:wrap;gap:10px}\n.cbtn{display:inline-flex;align-items:center;gap:8px;background:var(--bc);color:#fff;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 2px 6px #0003}\n.cbtn:hover{filter:brightness(1.1)}\n.copy{max-width:1180px;margin:22px auto 0;padding-top:16px;border-top:1px solid #ffffff1f;text-align:center;font-size:14px;color:#94a3b8}\n.adminlink{color:#cbd5e1;border:1px solid #ffffff33;border-radius:999px;padding:3px 12px;display:inline-flex;align-items:center;gap:6px}\n/* admin */\nbody.admin{--primary:#4f46e5;--bg:#f3f4f9;--head:#fff;--text:#1f2430;--radius:10px}\n.adm{display:flex;min-height:100vh}\n.side{width:236px;background:#111827;color:#e5e7eb;padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;flex:none}\n.sbrand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:18px;padding:6px 10px 16px}\n.side nav a{display:flex;align-items:center;gap:10px;color:#cbd5e1;padding:10px 12px;border-radius:10px;margin-bottom:2px;font-size:15px}\n.side nav a:hover{background:#ffffff14;color:#fff}.side nav a.on{background:var(--primary);color:#fff}\n.adm-main{flex:1;min-width:0}\n.adm-main .wrap{max-width:1100px}\n.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:22px}\n.tile{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 3px #0000001a;display:flex;flex-direction:column;gap:6px;color:var(--text);position:relative;transition:transform .15s,box-shadow .15s}\na.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px #0000001a}\n.tile .ti{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--tc) 14%,#fff);color:var(--tc)}\n.tile b{font-size:26px;line-height:1.2}.tile small{color:#6b7280;font-size:14px}\n.tile .dot{position:absolute;top:14px;left:14px;background:#dc2626;color:#fff;border-radius:999px;font-size:12px;padding:1px 9px;font-weight:700}\n.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}\n.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:#6b7280}\n.bars i{display:block;width:100%;max-width:46px;background:var(--primary);border-radius:8px 8px 0 0;min-height:3px}\n.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}.stat{background:#fff;border-radius:14px;padding:18px;text-align:center;box-shadow:0 1px 3px #0000001a}.stat b{display:block;font-size:24px;color:var(--primary)}\n.cbtn.static{box-shadow:none}\n@media(max-width:860px){\n .adm{flex-direction:column}.side{width:100%;height:auto;position:static;padding:10px}\n .side nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-bottom:6px}.side nav a{margin:0;flex:none}\n .sbrand{padding:2px 6px 8px}\n .pd{grid-template-columns:1fr}.two{grid-template-columns:1fr}\n}\n@media(max-width:640px){\n .bar{flex-wrap:wrap;gap:8px}.brand{font-size:19px}.search{order:3;flex:1 1 100%;max-width:none}\n .nav a span:not(.pill){display:none}.nav a{padding:8px}.cartlink span{display:none}\n .grid{grid-template-columns:repeat(2,1fr);gap:10px}.card .b{padding:10px}.price{font-size:16px}\n .hero{padding:26px 20px}.hero h1{font-size:25px}.hero p{font-size:16px}\n h2{font-size:22px}.wrap{padding:14px 12px}\n th,td{padding:8px;font-size:14px}\n}\n.mapbtn{margin-top:10px}\n/* footer sticks to the bottom on short pages */\nbody.shop{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}\nbody.shop>main.wrap{flex:1 0 auto;width:100%}\nbody.shop>.dua{margin-top:auto}\nbody.shop>.foot{margin-top:auto}\nbody.shop>.dua+.foot{margin-top:0}\n" + THEME;
 const ICON_ST = {"user":"<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>","users":"<path d=\"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M23 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","chart":"<line x1=\"18\" y1=\"20\" x2=\"18\" y2=\"10\"/><line x1=\"12\" y1=\"20\" x2=\"12\" y2=\"4\"/><line x1=\"6\" y1=\"20\" x2=\"6\" y2=\"14\"/>","box":"<path d=\"M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\"/><polyline points=\"3.27 6.96 12 12.01 20.73 6.96\"/><line x1=\"12\" y1=\"22.08\" x2=\"12\" y2=\"12\"/>","return":"<polyline points=\"1 4 1 10 7 10\"/><path d=\"M3.51 15a9 9 0 1 0 2.13-9.36L1 10\"/>","truck":"<rect x=\"1\" y=\"3\" width=\"15\" height=\"13\"/><polygon points=\"16 8 20 8 23 11 23 16 16 16 16 8\"/><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"/><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"/>","sliders":"<line x1=\"4\" y1=\"21\" x2=\"4\" y2=\"14\"/><line x1=\"4\" y1=\"10\" x2=\"4\" y2=\"3\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"3\"/><line x1=\"20\" y1=\"21\" x2=\"20\" y2=\"16\"/><line x1=\"20\" y1=\"12\" x2=\"20\" y2=\"3\"/><line x1=\"1\" y1=\"14\" x2=\"7\" y2=\"14\"/><line x1=\"9\" y1=\"8\" x2=\"15\" y2=\"8\"/><line x1=\"17\" y1=\"16\" x2=\"23\" y2=\"16\"/>","money":"<line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/>","card":"<rect x=\"1\" y=\"4\" width=\"22\" height=\"16\" rx=\"2\"/><line x1=\"1\" y1=\"10\" x2=\"23\" y2=\"10\"/>","image":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8.5\" cy=\"8.5\" r=\"1.5\"/><polyline points=\"21 15 16 10 5 21\"/>","list":"<line x1=\"8\" y1=\"6\" x2=\"21\" y2=\"6\"/><line x1=\"8\" y1=\"12\" x2=\"21\" y2=\"12\"/><line x1=\"8\" y1=\"18\" x2=\"21\" y2=\"18\"/><line x1=\"3\" y1=\"6\" x2=\"3.01\" y2=\"6\"/><line x1=\"3\" y1=\"12\" x2=\"3.01\" y2=\"12\"/><line x1=\"3\" y1=\"18\" x2=\"3.01\" y2=\"18\"/>","grid":"<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/>","eye":"<path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","lock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","logout":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><polyline points=\"16 17 21 12 16 7\"/><line x1=\"21\" y1=\"12\" x2=\"9\" y2=\"12\"/>","home":"<path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>","search":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/>","cart":"<circle cx=\"9\" cy=\"21\" r=\"1\"/><circle cx=\"20\" cy=\"21\" r=\"1\"/><path d=\"M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6\"/>","shield":"<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>","alert":"<path d=\"M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z\"/><line x1=\"12\" y1=\"9\" x2=\"12\" y2=\"13\"/><line x1=\"12\" y1=\"17\" x2=\"12.01\" y2=\"17\"/>","check":"<polyline points=\"20 6 9 17 4 12\"/>","tag":"<path d=\"M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z\"/><line x1=\"7\" y1=\"7\" x2=\"7.01\" y2=\"7\"/>"};
@@ -245,6 +256,7 @@ async function ensureSchema(db, env) {
     t("CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, value TEXT NOT NULL, label TEXT NOT NULL DEFAULT '', sort_order INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1)"),
     t("CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, phone TEXT NOT NULL UNIQUE, phone2 TEXT NOT NULL DEFAULT '', address TEXT NOT NULL DEFAULT '', pass_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT '')"),
     t('CREATE TABLE IF NOT EXISTS cart_items (customer_id INTEGER NOT NULL, product_id INTEGER NOT NULL, qty INTEGER NOT NULL, PRIMARY KEY (customer_id, product_id))'),
+    t("CREATE TABLE IF NOT EXISTS login_attempts (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, ident TEXT NOT NULL, ip TEXT NOT NULL DEFAULT '', ts INTEGER NOT NULL)"),
     t("CREATE TABLE IF NOT EXISTS shops (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, image_url TEXT, image_data TEXT, img_v INTEGER NOT NULL DEFAULT 0, phone TEXT NOT NULL DEFAULT '', whatsapp TEXT NOT NULL DEFAULT '', telegram TEXT NOT NULL DEFAULT '', facebook TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '', payments TEXT NOT NULL DEFAULT '', sort_order INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL DEFAULT '')"),
   ]);
   try { await db.prepare('ALTER TABLE orders ADD COLUMN customer_id INTEGER').run(); } catch (e) { /* العمود موجود */ }
@@ -253,6 +265,10 @@ async function ensureSchema(db, env) {
   const tableCols = async (tbl) => { try { const r = await db.prepare('PRAGMA table_info(' + tbl + ')').all(); return (r.results || []).map((x) => String(x.name)); } catch (e) { return []; } };
   for (const tbl of ['products', 'orders']) {
     if (!(await tableCols(tbl)).includes('shop_id')) { try { await db.prepare('ALTER TABLE ' + tbl + ' ADD COLUMN shop_id INTEGER').run(); } catch (e) { /* موجود */ } }
+  }
+  // طريقة عرض الصور: مربع/بالعرض/بالطول + قص/تمديد
+  for (const [tbl, col, def] of [['products', 'img_ratio', "'square'"], ['products', 'img_fit', "'cover'"], ['shops', 'img_ratio', "'square'"], ['shops', 'img_fit', "'cover'"]]) {
+    if (!(await tableCols(tbl)).includes(col)) { try { await db.prepare('ALTER TABLE ' + tbl + ' ADD COLUMN ' + col + ' TEXT NOT NULL DEFAULT ' + def).run(); } catch (e) { /* موجود */ } }
   }
   try {
     const n = await db.prepare('SELECT COUNT(*) AS n FROM shops').first();
@@ -292,30 +308,42 @@ function getCookie(req, name) {
 function setCookie(c, name, val, maxAge, httpOnly = true) {
   c.cookies.push(`${name}=${encodeURIComponent(val)}; Path=/; Max-Age=${maxAge}; SameSite=Lax; Secure${httpOnly ? '; HttpOnly' : ''}`);
 }
+// مدة الجلسة: 30 يوم للعميل، 7 أيام للإدارة والمندوب
+const SESSION_TTL = { cust: 30 * 86400, admin: 7 * 86400, driver: 7 * 86400 };
 async function getSession(c, cookieName, kind) {
   const t = getCookie(c.req, cookieName); if (!t) return null;
-  return (await c.db.prepare('SELECT * FROM sessions WHERE token_hash=? AND kind=? AND expires>?').bind(await sha256(t), kind, Date.now()).first()) || null;
+  const h = await sha256(t);
+  const row = await c.db.prepare('SELECT * FROM sessions WHERE token_hash=? AND kind=?').bind(h, kind).first();
+  if (!row) return null;
+  if (!(Number(row.expires) > Date.now())) { await c.db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(h).run(); return null; }
+  return row;
 }
 async function startSession(c, cookieName, kind, uid) {
-  const tok = randToken();
+  const tok = randToken(); const ttl = SESSION_TTL[kind] || 7 * 86400;
   await c.db.batch([
     c.db.prepare('DELETE FROM sessions WHERE expires<?').bind(Date.now()),
-    c.db.prepare('INSERT INTO sessions (token_hash,kind,uid,csrf,expires) VALUES (?,?,?,?,?)').bind(await sha256(tok), kind, uid, randToken(), Date.now() + 7 * 864e5),
+    c.db.prepare('INSERT INTO sessions (token_hash,kind,uid,csrf,expires) VALUES (?,?,?,?,?)').bind(await sha256(tok), kind, uid, randToken(), Date.now() + ttl * 1000),
   ]);
-  setCookie(c, cookieName, tok, 7 * 86400);
+  setCookie(c, cookieName, tok, ttl);
 }
 
-// تحديد محاولات الدخول: 8 فاشلة لكل IP أو 5 لكل اسم مستخدم خلال 10 دقايق
+// محاولات الدخول: 8 فاشلة خلال 15 دقيقة لنفس البيانات أو نفس الجهاز
+const LOGIN_WINDOW = 900, LOGIN_MAX = 8;
 async function loginBlocked(c, kind, user) {
-  const since = Math.floor(Date.now() / 1000) - 600; const ip = c.req.headers.get('cf-connecting-ip') || 'x';
-  await c.db.prepare('DELETE FROM login_log WHERE ts<?').bind(since - 85800).run();
-  const a = await cnt(c.db, 'SELECT COUNT(*) FROM login_log WHERE kind=? AND ident=? AND ts>?', kind, 'ip:' + ip, since);
-  const b = await cnt(c.db, 'SELECT COUNT(*) FROM login_log WHERE kind=? AND ident=? AND ts>?', kind, 'u:' + user.toLowerCase(), since);
-  return a >= 8 || b >= 5;
+  const since = Math.floor(Date.now() / 1000) - LOGIN_WINDOW; const ip = c.req.headers.get('cf-connecting-ip') || 'x'; const u = String(user || '').toLowerCase();
+  try { await c.db.prepare('DELETE FROM login_attempts WHERE ts<?').bind(since - 86400).run(); } catch (e) { /* لسه */ }
+  const q = async (sql, ...b) => { const r = await c.db.prepare(sql).bind(...b).first(); return r ? Number(Object.values(r)[0]) || 0 : 0; };
+  const byUser = await q('SELECT COUNT(*) FROM login_attempts WHERE kind=? AND ident=? AND ts>?', kind, u, since);
+  const byPair = await q('SELECT COUNT(*) FROM login_attempts WHERE kind=? AND ident=? AND ip=? AND ts>?', kind, u, ip, since);
+  const byIp = await q('SELECT COUNT(*) FROM login_attempts WHERE kind=? AND ip=? AND ts>?', kind, ip, since);
+  return byUser >= LOGIN_MAX || byPair >= LOGIN_MAX || byIp >= LOGIN_MAX;
 }
 async function loginFail(c, kind, user) {
   const ip = c.req.headers.get('cf-connecting-ip') || 'x'; const ts = Math.floor(Date.now() / 1000);
-  await c.db.batch([c.db.prepare('INSERT INTO login_log (kind,ident,ts) VALUES (?,?,?)').bind(kind, 'ip:' + ip, ts), c.db.prepare('INSERT INTO login_log (kind,ident,ts) VALUES (?,?,?)').bind(kind, 'u:' + user.toLowerCase(), ts)]);
+  try { await c.db.prepare('INSERT INTO login_attempts (kind,ident,ip,ts) VALUES (?,?,?,?)').bind(kind, String(user || '').toLowerCase(), ip, ts).run(); } catch (e) { /* مش مشكلة */ }
+}
+async function loginClear(c, kind, user) {
+  try { await c.db.prepare('DELETE FROM login_attempts WHERE kind=? AND ident=?').bind(kind, String(user || '').toLowerCase()).run(); } catch (e) { /* مش مشكلة */ }
 }
 
 // csrf للنماذج العامة (كوكي + حقل مخفي)
@@ -379,15 +407,22 @@ async function trackVisit(c) {
   if (/bot|crawl|spider|slurp|curl|wget|preview|monitor|headless|lighthouse|whatsapp|facebookexternalhit|facebot|telegram|twitter|discord|skype|embedly|python|java\/|go-http|okhttp|axios|node-fetch|httpclient|uptime|pingdom|scanner|checker|fetch/i.test(ua)) return;
   const sfm = req.headers.get('sec-fetch-mode'); if (sfm && sfm !== 'navigate') return;
   if (/prefetch|prerender/i.test((req.headers.get('purpose') || '') + (req.headers.get('sec-purpose') || ''))) return;
-  if (getCookie(req, 'sid') || getCookie(req, 'dsid')) return; // جلسة أدمن أو مندوب: مش زائر
+  // أدمن أو مندوب داخل فعلاً (جلسة سارية): مش زائر
+  for (const [ck, kind] of [['sid', 'admin'], ['dsid', 'driver']]) {
+    const tk = getCookie(req, ck);
+    if (tk) { const ok = await c.db.prepare('SELECT 1 AS x FROM sessions WHERE token_hash=? AND kind=? AND expires>?').bind(await sha256(tk), kind, Date.now()).first(); if (ok) return; }
+  }
   const today = cairoNow().slice(0, 10);
-  if (getCookie(req, 'vd') === today) return;
+  const vd = getCookie(req, 'vd');
   let vid = getCookie(req, 'vid');
   if (!/^[A-Za-z0-9]{20,40}$/.test(vid)) {
-    // بدون كوكي: معرّف يومي من IP والمتصفح عشان نفس الشخص ما يتعدش كذا مرة
-    vid = (await sha256('v1|' + normIp(req.headers.get('cf-connecting-ip') || 'x') + '|' + ua + '|' + today)).replace(/[^A-Za-z0-9]/g, '').slice(0, 30).padEnd(20, 'x');
-    setCookie(c, 'vid', vid, 86400 * 365);
+    // جهاز جديد: معرّف عشوائي خاص بالجهاز (مش من الـ IP) عشان كل جهاز يتعد لوحده
+    const rand = randToken().replace(/[^A-Za-z0-9]/g, '').slice(0, 32);
+    setCookie(c, 'vid', rand, 86400 * 365);
+    // أول زيارة للجهاز: مفتاح يومي ثابت، عشان لو الكوكيز مقفولة ما يتعدش مع كل صفحة
+    vid = vd ? rand : 'k' + (await sha256('v2|' + normIp(req.headers.get('cf-connecting-ip') || 'x') + '|' + ua + '|' + today)).replace(/[^A-Za-z0-9]/g, '').slice(0, 30);
   }
+  if (vd === today) return;
   await c.db.prepare('INSERT OR IGNORE INTO visits (day,vid) VALUES (?,?)').bind(today, vid).run();
   setCookie(c, 'vd', today, 86400);
 }
@@ -408,7 +443,7 @@ async function getCustomer(c) {
   const u = await c.db.prepare('SELECT * FROM customers WHERE id=? AND active=1').bind(sess.uid).first();
   return u ? { ...u, csrf: sess.csrf, token_hash: sess.token_hash } : null;
 }
-const PCOLS = "id,name,price,stock,image_url,img_v,shop_id,(image_data IS NOT NULL AND image_data<>'') AS has_img";
+const PCOLS = "id,name,price,stock,image_url,img_v,shop_id,img_ratio,img_fit,(image_data IS NOT NULL AND image_data<>'') AS has_img";
 async function cartItems(db, cart) {
   const ids = Object.keys(cart).map(Number); if (!ids.length) return { items: [], total: 0 };
   const rows = (await db.prepare(`SELECT ${PCOLS} FROM products WHERE active=1 AND stock>0 AND id IN (${ids.map(() => '?').join(',')})`).bind(...ids).all()).results;
@@ -417,11 +452,12 @@ async function cartItems(db, cart) {
 }
 const imgSrc = (p) => (p.has_img ? `/img/${p.id}?v=${p.img_v}` : p.image_url ? p.image_url : '/noimg.svg');
 const mapLink = (o) => (/^https?:\/\//i.test(o.location) ? o.location : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(o.location || o.address));
-const productCard = (p) => `<div class="card">${p.stock <= 0 ? '<span class="ribbon">غير متاح</span>' : ''}<a class="im" href="/p/${p.id}"><img src="${esc(imgSrc(p))}" alt="${esc(p.name)}" loading="lazy"></a><div class="b"><a class="nm" href="/p/${p.id}">${esc(p.name)}</a><span class="price">${money(p.price)}</span>${p.stock > 0 ? `<form method="post" action="/cart/add"><input type="hidden" name="id" value="${p.id}"><button class="sm">${icon('cart', 16)} أضف للسلة</button></form>` : ''}</div></div>`;
+const productCard = (p) => `<div class="card">${p.stock <= 0 ? '<span class="ribbon">غير متاح</span>' : ''}<a class="im" href="/p/${p.id}" style="${imgBoxCss(p)}"><img src="${esc(imgSrc(p))}" alt="${esc(p.name)}" loading="lazy" style="${imgFitCss(p)}"></a><div class="b"><a class="nm" href="/p/${p.id}">${esc(p.name)}</a><span class="price">${money(p.price)}</span>${p.stock > 0 ? `<form method="post" action="/cart/add"><input type="hidden" name="id" value="${p.id}"><button class="sm">${icon('cart', 16)} أضف للسلة</button></form>` : ''}</div></div>`;
 
 // ---------- المتاجر ----------
 const shopImg = (s) => (s && s.image_data ? `/shopimg/${s.id}?v=${s.img_v}` : (s && s.image_url ? s.image_url : ''));
-const shopPic = (s) => { const im = shopImg(s); return im ? `<img src="${esc(im)}" alt="${esc(s.name)}" loading="lazy">` : icon('tag', 26); };
+const shopCard = (x) => `<a class="shopcard" href="/shop/${x.id}"><span class="sic" style="${imgBoxCss(x)}">${shopPic(x)}</span><b>${esc(x.name)}</b></a>`;
+const shopPic = (s) => { const im = shopImg(s); return im ? `<img src="${esc(im)}" alt="${esc(s.name)}" loading="lazy" style="${imgFitCss(s)}">` : icon('tag', 26); };
 function shopPays(s) {
   if (!s) return [];
   return String(s.payments || '').split('\n').map((l) => l.trim()).filter(Boolean).map((line) => {
@@ -440,6 +476,16 @@ function shopContacts(s, size = 20) {
   }
   return out;
 }
+
+// ---------- عرض الصور (مربع/بالعرض/بالطول + قص/تمديد) ----------
+const IMG_RATIOS = { square: ['مربع', '1 / 1'], wide: ['بالعرض', '4 / 3'], tall: ['بالطول', '3 / 4'] };
+const IMG_FITS = { cover: 'قص', fill: 'تمديد' };
+const imgRatio = (o) => (o && IMG_RATIOS[o.img_ratio] ? o.img_ratio : 'square');
+const imgFit = (o) => (o && IMG_FITS[o.img_fit] ? o.img_fit : 'cover');
+const imgBoxCss = (o) => `aspect-ratio:${IMG_RATIOS[imgRatio(o)][1]}`;
+const imgFitCss = (o) => `object-fit:${imgFit(o) === 'fill' ? 'fill' : 'cover'}`;
+const imgPrevBox = (id, src) => `<div class="imgprev" id="${id}">${src ? `<img src="${esc(src)}" alt="">` : '<img alt="" style="display:none">'}<span${src ? ' style="display:none"' : ''}>لا صورة</span></div>`;
+const imgOpts = (o, k) => Object.entries(k === 'fit' ? IMG_FITS : IMG_RATIOS).map(([v, lab]) => `<option value="${v}" ${(k === 'fit' ? imgFit(o) : imgRatio(o)) === v ? 'selected' : ''}>${k === 'fit' ? lab : lab[0]}</option>`).join('');
 
 // ---------- تتبع الطلب ----------
 const ORDER_FLOW = ['new', 'confirmed', 'shipped', 'delivered'];
@@ -497,7 +543,7 @@ const ADMIN_NAV = [['/admin', 'الرئيسية', 'home'], ['/admin/products', '
 function adminLayout(c, title, body, status = 200) {
   const store = sname(c); const flash = c.url.searchParams.get('m');
   const nav = ADMIN_NAV.map(([h, l, i]) => `<a href="${h}" class="${c.path === h ? 'on' : ''}">${icon(i, 18)}<span>${l}</span></a>`).join('');
-  return html(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} | ${esc(store)}</title><link rel="stylesheet" href="/style.css?v=${CSS.length}"></head><body class="admin"><div class="adm"><aside class="side"><a class="sbrand" href="/admin">${icon('shield', 22)}<span>${esc(store)}</span></a><nav>${nav}<a href="/" target="_blank">${icon('eye', 18)}<span>عرض المتجر</span></a><a href="/admin/logout">${icon('logout', 18)}<span>خروج</span></a></nav></aside><div class="adm-main"><main class="wrap">${flash ? `<div class="notice">${esc(flash)}</div>` : ''}${body}</main></div></div></body></html>`, status);
+  return html(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)} | ${esc(store)}</title><link rel="stylesheet" href="/style.css?v=${CSS.length}"></head><body class="admin"><div class="adm"><aside class="side"><a class="sbrand" href="/admin">${icon('shield', 22)}<span>${esc(store)}</span></a><a class="backsite" href="/"><b>→</b><span>رجوع للموقع</span></a><nav>${nav}<a href="/" target="_blank">${icon('eye', 18)}<span>عرض المتجر</span></a><a href="/admin/logout">${icon('logout', 18)}<span>خروج</span></a></nav></aside><div class="adm-main"><main class="wrap">${flash ? `<div class="notice">${esc(flash)}</div>` : ''}${body}</main></div></div></body></html>`, status);
 }
 // صفحة بسيطة من غير قايمة (تركيب / دخول الإدارة)
 function plainAdmin(c, title, body) {
@@ -530,10 +576,17 @@ async function shop(c) {
       extras = tiles + `<div class="promos"><a class="promo ship" href="/#products"><span class="pt"><b>شحن لكل أنحاء مصر</b><i>اطلب الآن</i></span><span class="pico"><img src="/art/truck.png" alt=""></span></a><a class="promo off" href="/#products"><span class="pt"><b>عروض</b><i>لا تفوتيها</i></span><span class="pico"><img src="/art/megaphone.png" alt=""></span></a></div>`;
     }
     const chips = `<div class="chips"><a class="chip ${cat ? '' : 'on'}" href="/">الكل</a>${cats.map((k) => `<a class="chip ${cat === k.id ? 'on' : ''}" href="/?cat=${k.id}">${esc(k.name)}</a>`).join('')}</div>`;
-    const shopRows = (await db.prepare('SELECT * FROM shops WHERE active=1 ORDER BY sort_order, id').all()).results;
-    const shopCnt = {}; for (const r of (await db.prepare('SELECT shop_id, COUNT(*) AS n FROM products WHERE active=1 AND shop_id IS NOT NULL GROUP BY shop_id').all()).results) shopCnt[r.shop_id] = Number(r.n);
-    const liveShops = shopRows.filter((x) => shopCnt[x.id] > 0);
-    const shopRow = liveShops.length > 1 ? `<div class="shopsrow">${liveShops.map((x) => `<a class="shopcard" href="/shop/${x.id}"><span class="sic">${shopPic(x)}</span><b>${esc(x.name)}</b></a>`).join('')}</div>` : '';
+    let shopRow = '';
+    if (s) {
+      // البحث كمان بيدور في أسماء المتاجر
+      const hitShops = (await db.prepare('SELECT * FROM shops WHERE active=1 AND name LIKE ? ORDER BY sort_order, id').bind(`%${s}%`).all()).results;
+      shopRow = hitShops.length ? `<div class="sec-title"><h3>متاجر مطابقة</h3><span class="muted">${hitShops.length} متجر</span></div><div class="shopsrow">${hitShops.map(shopCard).join('')}</div>` : '';
+    } else {
+      const shopRows = (await db.prepare('SELECT * FROM shops WHERE active=1 ORDER BY sort_order, id').all()).results;
+      const shopCnt = {}; for (const r of (await db.prepare('SELECT shop_id, COUNT(*) AS n FROM products WHERE active=1 AND shop_id IS NOT NULL GROUP BY shop_id').all()).results) shopCnt[r.shop_id] = Number(r.n);
+      const liveShops = shopRows.filter((x) => shopCnt[x.id] > 0);
+      shopRow = liveShops.length > 1 ? `<div class="sec-title"><h3>المتاجر</h3><span class="muted">${liveShops.length} متجر</span></div><div class="shopsrow">${liveShops.map(shopCard).join('')}</div>` : '';
+    }
     const grid = prods.length ? `<div class="grid">${prods.map(productCard).join('')}</div>` : '<p class="muted">مفيش منتجات دلوقتي.</p>';
     return L('الرئيسية', (await renderBoxes(c, 'home_top')) + hero + extras + chips + shopRow + `<div id="products" class="sec-title"><h3>${s ? 'نتائج البحث' : 'منتجات مميزة'}</h3><span class="muted">${prods.length} منتج</span></div>` + grid + (await renderBoxes(c, 'home_bottom')), { path: '/', noindex: !!(s || cat) });
   }
@@ -571,7 +624,7 @@ async function shop(c) {
     const p = await db.prepare(`SELECT ${PCOLS},description,category_id FROM products WHERE id=? AND active=1`).bind(+m[1]).first();
     if (!p) return L('غير موجود', '<div class="box"><p>المنتج مش موجود.</p><a class="btn" href="/">رجوع للمتجر</a></div>', { noindex: true, status: 404 });
     const img = imgSrc(p);
-    const body = (await renderBoxes(c, 'product')) + `<div class="crumbs"><a href="/">الرئيسية</a> / ${esc(p.name)}</div><div class="pd"><div class="pic"><img src="${esc(img)}" alt="${esc(p.name)}"></div><div><h1>${esc(p.name)}</h1><p class="price">${money(p.price)}</p><p>${p.stock > 0 ? `<span class="stock-ok">${icon('check', 16)} متاح${p.stock <= 5 ? ` (باقي ${p.stock} فقط)` : ''}</span>` : '<span class="stock-no">غير متاح حاليا</span>'}</p><p>${nl2br(p.description)}</p>${p.stock > 0 ? `<form method="post" action="/cart/add"><input type="hidden" name="id" value="${p.id}"><div class="qty"><label style="margin:0">الكمية</label><input type="number" name="qty" value="1" min="1" max="${p.stock}"><button>${icon('cart', 18)} أضف للسلة</button></div></form>` : ''}<p class="muted">${icon('truck', 16)} الدفع عند الاستلام أو تحويل على أرقامنا</p></div></div>`;
+    const body = (await renderBoxes(c, 'product')) + `<div class="crumbs"><a href="/">الرئيسية</a> / ${esc(p.name)}</div><div class="pd"><div class="pic"><img src="${esc(img)}" alt="${esc(p.name)}" style="width:100%;${imgBoxCss(p)};${imgFitCss(p)}"></div><div><h1>${esc(p.name)}</h1><p class="price">${money(p.price)}</p><p>${p.stock > 0 ? `<span class="stock-ok">${icon('check', 16)} متاح${p.stock <= 5 ? ` (باقي ${p.stock} فقط)` : ''}</span>` : '<span class="stock-no">غير متاح حاليا</span>'}</p><p>${nl2br(p.description)}</p>${p.stock > 0 ? `<form method="post" action="/cart/add"><input type="hidden" name="id" value="${p.id}"><div class="qty"><label style="margin:0">الكمية</label><input type="number" name="qty" value="1" min="1" max="${p.stock}"><button>${icon('cart', 18)} أضف للسلة</button></div></form>` : ''}<p class="muted">${icon('truck', 16)} الدفع عند الاستلام أو تحويل على أرقامنا</p></div></div>`;
     const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: String(p.description || p.name).slice(0, 300), image: img.startsWith('http') ? img : url.origin + img, offers: { '@type': 'Offer', priceCurrency: 'EGP', price: Number(p.price).toFixed(2), availability: p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: url.origin + '/p/' + p.id } };
     return L(p.name, body, { path: '/p/' + p.id, desc: String(p.description || '').slice(0, 160) || undefined, image: img.startsWith('http') ? img : url.origin + img, jsonld: ld });
   }
@@ -582,7 +635,7 @@ async function shop(c) {
     const prods = (await db.prepare(`SELECT ${PCOLS} FROM products WHERE active=1 AND shop_id=? ORDER BY id DESC`).bind(sid).all()).results;
     const grid = prods.length ? `<div class="grid">${prods.map(productCard).join('')}</div>` : '<p class="muted">مفيش منتجات في المتجر ده دلوقتي.</p>';
     const cb = shopContacts(sp, 22); const im = shopImg(sp);
-    const head = `<div class="crumbs"><a href="/">الرئيسية</a> / ${esc(sp.name)}</div><div class="shophead">${im ? `<img class="shimg" src="${esc(im)}" alt="${esc(sp.name)}">` : ''}<div><h1>${esc(sp.name)}</h1>${cb ? `<div class="cbtns">${cb}</div>` : ''}</div></div>`;
+    const head = `<div class="crumbs"><a href="/">الرئيسية</a> / ${esc(sp.name)}</div><div class="shophead">${im ? `<img class="shimg" src="${esc(im)}" alt="${esc(sp.name)}" style="width:110px;${imgBoxCss(sp)};${imgFitCss(sp)}">` : ''}<div><h1>${esc(sp.name)}</h1>${cb ? `<div class="cbtns">${cb}</div>` : ''}</div></div>`;
     return L(sp.name, (await renderBoxes(c, 'home_top')) + head + `<div class="sec-title"><h3>منتجات ${esc(sp.name)}</h3><span class="muted">${prods.length} منتج</span></div>` + grid, { path: '/shop/' + sid, desc: ('منتجات ' + sp.name).slice(0, 160), image: im ? (im.startsWith('http') ? im : url.origin + im) : undefined });
   }
   if (path.startsWith('/account')) return account(c);
@@ -710,10 +763,10 @@ async function driverArea(c) {
     if (form) {
       const u = str(form.get('username'), 60);
       if (!pubCheck(c)) err = 'الصفحة انتهت، حدّثيها وحاولي تاني.';
-      else if (await loginBlocked(c, 'staff', u)) err = 'محاولات كتير. استنى 10 دقايق.';
+      else if (await loginBlocked(c, 'staff', u)) err = 'محاولات كتير. استنى 15 دقيقة وحاولي تاني.';
       else {
         const d = await db.prepare('SELECT * FROM drivers WHERE username=? AND active=1').bind(u).first();
-        if (d && (await checkPass(String(form.get('password') || ''), d.pass_hash))) { await startSession(c, 'dsid', 'driver', d.id); return redirect('/driver'); }
+        if (d && (await checkPass(String(form.get('password') || ''), d.pass_hash))) { await loginClear(c, 'staff', u); await startSession(c, 'dsid', 'driver', d.id); return redirect('/driver'); }
         await loginFail(c, 'staff', u); err = 'اسم المستخدم أو كلمة السر غلط.';
       }
     }
@@ -744,7 +797,7 @@ async function driverArea(c) {
     const hasLoc = !!String(o.location || '').trim();
     cards += `<div class="box"><b>طلب #${o.id}</b> <span class="badge">${esc(ORDER_LABELS[o.status] || o.status)}</span>${o.shop_name ? ` <span class="badge">${esc(o.shop_name)}</span>` : ''}<p>${icon('user', 16)} <b>${esc(o.customer_name)}</b><br>${icon('phone', 16)} <a href="tel:${esc(o.phone)}" dir="ltr">${esc(o.phone)}</a>${o.phone2 ? ` &nbsp; <a href="tel:${esc(o.phone2)}" dir="ltr">${esc(o.phone2)}</a>` : ''}<br>${nl2br(o.address)}${hasLoc && !/^https?:\/\//i.test(o.location) ? `<br>الموقع: ${esc(o.location)}` : ''}${hasLoc ? `<br><a class="btn sm" target="_blank" rel="noopener" href="${esc(mapLink(o))}">فتح على الخريطة</a>` : ''}${o.notes ? `<br><span class="muted">ملاحظات: ${esc(o.notes)}</span>` : ''}</p><p class="muted">وقت الطلب: ${esc(o.created_at)}<br>موعد التوصيل: <b>${o.delivery_time ? esc(o.delivery_time) : 'لسه ما اتحددش'}</b></p><p>المنتجات (${its.length} منتج، ${its.reduce((a, i) => a + i.qty, 0)} قطعة):</p><ul>${its.map((i) => `<li>${esc(i.name)} × ${i.qty} = ${money(i.price * i.qty)}</li>`).join('')}</ul><p>السعر الإجمالي: <b>${money(o.total)}</b></p><p><b>المطلوب تحصيله: ${o.payment_method === 'الدفع عند الاستلام' ? money(o.total) : 'مدفوع بالتحويل (' + esc(o.payment_method) + ')'}</b></p><form method="post">${csrf}<input type="hidden" name="id" value="${o.id}"><input name="note" placeholder="ملاحظة (اختياري)" value="${esc(o.driver_note)}"><p style="display:flex;gap:8px;flex-wrap:wrap">${o.status !== 'shipped' ? '<button name="act" value="out" class="sm gray">خرجت للتوصيل</button>' : ''}<button name="act" value="done" class="sm">تم التسليم</button><button name="act" value="fail" class="sm red">تعذر التسليم</button></p></form></div>`;
   }
-  return L('طلباتي', `<h2>أهلا ${esc(me.name)} <a class="btn sm gray" href="/driver/logout">خروج</a></h2><h3>طلبات للتوصيل (${open.length})</h3>${open.length ? '' : '<p class="muted">مفيش طلبات متسلمة ليك دلوقتي.</p>'}${cards}${done.length ? `<h3>آخر الطلبات المسلّمة</h3><div class="tbl-wrap"><table>${done.map((o) => `<tr><td>#${o.id}</td><td>${esc(o.customer_name)}</td><td>${money(o.total)}</td><td>${esc(o.delivered_at)}</td></tr>`).join('')}</table></div>` : ''}`);
+  return L('طلباتي', `<h2>أهلا ${esc(me.name)} <a class="btn sm gray" href="/">→ رجوع للموقع</a> <a class="btn sm gray" href="/driver/logout">خروج</a></h2><h3>طلبات للتوصيل (${open.length})</h3>${open.length ? '' : '<p class="muted">مفيش طلبات متسلمة ليك دلوقتي.</p>'}${cards}${done.length ? `<h3>آخر الطلبات المسلّمة</h3><div class="tbl-wrap"><table>${done.map((o) => `<tr><td>#${o.id}</td><td>${esc(o.customer_name)}</td><td>${money(o.total)}</td><td>${esc(o.delivered_at)}</td></tr>`).join('')}</table></div>` : ''}`);
 }
 
 // ---------- حسابات العملاء ----------
@@ -801,7 +854,7 @@ async function account(c) {
     if (form) {
       const n = str(form.get('name'), 100), ph = phoneNorm(form.get('phone')), p = String(form.get('password') || '');
       if (!pubCheck(c)) err = 'الصفحة انتهت، حدّثيها وحاولي تاني.';
-      else if (await loginBlocked(c, 'reg', ph || 'x')) err = 'محاولات كتير. استني 10 دقايق.';
+      else if (await loginBlocked(c, 'reg', ph || 'x')) err = 'محاولات كتير. استني 15 دقيقة وحاولي تاني.';
       else {
         await loginFail(c, 'reg', ph || 'x');
         if (n.split(/\s+/).filter(Boolean).length < 2) err = 'اكتبي اسمك بالكامل (اسمين على الأقل).';
@@ -811,6 +864,7 @@ async function account(c) {
         else if (await cnt(db, 'SELECT COUNT(*) FROM customers WHERE phone=?', ph)) err = 'الرقم ده مسجل قبل كده، سجلي دخول.';
         else {
           const r = await db.prepare('INSERT INTO customers (name,phone,pass_hash,created_at) VALUES (?,?,?,?)').bind(n, ph, await hashPass(c, p), cairoNow()).run();
+          await loginClear(c, 'reg', ph);
           await startSession(c, 'csid', 'cust', r.meta.last_row_id);
           return redirect(next);
         }
@@ -825,10 +879,10 @@ async function account(c) {
     if (form) {
       const ph = phoneNorm(form.get('phone'));
       if (!pubCheck(c)) err = 'الصفحة انتهت، حدّثيها وحاولي تاني.';
-      else if (await loginBlocked(c, 'cust', ph)) err = 'محاولات كتير. استني 10 دقايق.';
+      else if (await loginBlocked(c, 'cust', ph)) err = 'محاولات كتير. استني 15 دقيقة وحاولي تاني.';
       else {
         const u = await db.prepare('SELECT * FROM customers WHERE phone=? AND active=1').bind(ph).first();
-        if (u && (await checkPass(String(form.get('password') || ''), u.pass_hash))) { await startSession(c, 'csid', 'cust', u.id); return redirect(next); }
+        if (u && (await checkPass(String(form.get('password') || ''), u.pass_hash))) { await loginClear(c, 'cust', ph); await startSession(c, 'csid', 'cust', u.id); return redirect(next); }
         await loginFail(c, 'cust', ph); err = 'رقم التليفون أو كلمة السر غلط.';
       }
     }
@@ -993,13 +1047,47 @@ async function adminCrud(c, A, csrf) {
 }
 
 // ---------- الإدارة ----------
-const IMG_JS = (formId, fileId, hidId, stId, max) => `<script>
+const IMG_JS = (formId, fileId, hidId, stId, max, prevId, urlId) => `<script>
 (function(){const inp=document.getElementById('${fileId}'),hid=document.getElementById('${hidId}'),st=document.getElementById('${stId}'),f=document.getElementById('${formId}');
-inp.addEventListener('change',function(){const file=inp.files[0];hid.value='';if(!file)return;st.textContent='جاري تجهيز الصورة...';const im=new Image();im.onload=function(){const M=${max},r=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*r);cv.height=Math.round(im.height*r);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);let q=0.85,d=cv.toDataURL('image/jpeg',q);while(d.length>1300000&&q>0.3){q-=0.1;d=cv.toDataURL('image/jpeg',q)}hid.value=d;st.textContent='الصورة جاهزة'};im.onerror=function(){st.textContent='الصورة دي مش مقروءة، جربي غيرها.'};im.src=URL.createObjectURL(file)});
+const pv=${prevId ? `document.getElementById('${prevId}')` : 'null'},ur=${urlId ? `document.getElementById('${urlId}')` : 'null'};
+function show(src){if(!pv)return;const im=pv.querySelector('img'),ph=pv.querySelector('span');if(!src){im.removeAttribute('src');im.style.display='none';if(ph)ph.style.display='';return}im.onload=function(){im.style.display='block';if(ph)ph.style.display='none'};im.onerror=function(){im.removeAttribute('src');im.style.display='none';if(ph)ph.style.display=''};im.src=src}
+if(ur){ur.addEventListener('input',function(){if(hid.value)return;const v=ur.value.trim();show(/^https?:\/\//i.test(v)?v:'')});const iv=ur.value.trim();if(iv)show(/^https?:\/\//i.test(iv)?iv:'')}
+inp.addEventListener('change',function(){const file=inp.files[0];hid.value='';if(!file){show('');return}st.textContent='جاري تجهيز الصورة...';const im=new Image();im.onload=function(){const M=${max},r=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*r);cv.height=Math.round(im.height*r);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);let q=0.85,d=cv.toDataURL('image/jpeg',q);while(d.length>1300000&&q>0.3){q-=0.1;d=cv.toDataURL('image/jpeg',q)}hid.value=d;st.textContent='الصورة جاهزة';show(d)};im.onerror=function(){st.textContent='الصورة دي مش مقروءة، جربي غيرها.'};im.src=URL.createObjectURL(file)});
 f.addEventListener('submit',function(e){if(inp.files[0]&&!hid.value){e.preventDefault();alert('استني لحد ما الصورة تتجهز.')}});})();
 </script>`;
 const dataImgOk = (d) => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d) && d.length <= 1_500_000;
 const urlOk = (u) => /^https?:\/\/[^\s"<>]{3,450}$/i.test(u);
+
+// ---------- نسخة احتياطية (JSON على دفعات، من غير ما نحمّل القاعدة كلها في الذاكرة) ----------
+const BACKUP_SKIP = new Set(['sessions', 'login_log', 'login_attempts']);
+async function backupResponse(c) {
+  const tables = (await c.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").all()).results
+    .map((r) => String(r.name)).filter((n) => !BACKUP_SKIP.has(n));
+  const enc = new TextEncoder(); const PAGE = 500;
+  const head = `{"store":${JSON.stringify(sname(c))},"exported_at":${JSON.stringify(cairoNow())},"format":"glora-backup-1","tables":{`;
+  let ti = 0, off = 0, started = false, closed = false;
+  const stream = new ReadableStream({
+    async pull(ctrl) {
+      try {
+        if (closed) return;
+        if (!started) { started = true; ctrl.enqueue(enc.encode(head)); if (!tables.length) { ctrl.enqueue(enc.encode('}}')); closed = true; ctrl.close(); } return; }
+        if (ti >= tables.length) { ctrl.enqueue(enc.encode('}}')); closed = true; ctrl.close(); return; }
+        const t = tables[ti];
+        if (off === 0) ctrl.enqueue(enc.encode((ti ? ',' : '') + JSON.stringify(t) + ':['));
+        const rows = (await c.db.prepare('SELECT * FROM ' + t + ' LIMIT ' + PAGE + ' OFFSET ' + off).all()).results;
+        if (rows.length) {
+          let out = '';
+          for (const r of rows) { out += (off ? ',' : '') + JSON.stringify(r); off++; }
+          ctrl.enqueue(enc.encode(out));
+        } else {
+          ctrl.enqueue(enc.encode(']')); ti++; off = 0;
+          if (ti >= tables.length) { ctrl.enqueue(enc.encode('}}')); closed = true; ctrl.close(); }
+        }
+      } catch (e) { try { ctrl.error(e); } catch (e2) { /* */ } }
+    },
+  });
+  return new Response(stream, { headers: { 'content-type': 'application/json; charset=utf-8', 'content-disposition': `attachment; filename="glora-store-backup-${cairoNow().slice(0, 10)}.json"`, 'cache-control': 'no-store' } });
+}
 
 async function admin(c) {
   const { db, req, url, path, form, env } = c;
@@ -1026,10 +1114,10 @@ async function admin(c) {
     let err = '';
     if (form) {
       const u = str(form.get('username'), 60);
-      if (await loginBlocked(c, 'admin', u)) err = 'محاولات كتير. استني 10 دقايق.';
+      if (await loginBlocked(c, 'admin', u)) err = 'محاولات كتير. استني 15 دقيقة وحاولي تاني.';
       else {
         const a = await db.prepare('SELECT * FROM admins WHERE username=?').bind(u).first();
-        if (a && (await checkPass(String(form.get('password') || ''), a.pass_hash))) { await startSession(c, 'sid', 'admin', a.id); return redirect('/admin'); }
+        if (a && (await checkPass(String(form.get('password') || ''), a.pass_hash))) { await loginClear(c, 'admin', u); await startSession(c, 'sid', 'admin', a.id); return redirect('/admin'); }
         await loginFail(c, 'admin', u); err = 'اسم المستخدم أو كلمة السر غلط.';
       }
     }
@@ -1043,6 +1131,10 @@ async function admin(c) {
   const A = (title, body) => adminLayout(c, title, body);
 
   if (path === '/admin/logout') { await db.prepare('DELETE FROM sessions WHERE token_hash=?').bind(sess.token_hash).run(); setCookie(c, 'sid', '', 0); return redirect('/admin/login'); }
+  if (path === '/admin/backup') {
+    if (url.searchParams.get('k') !== sess.csrf) return html('طلب غير صالح، ارجعي للصفحة وحاولي تاني.', 403);
+    return backupResponse(c);
+  }
 
   // ----- لوحة التحكم -----
   if (path === '/admin') {
@@ -1060,7 +1152,7 @@ async function admin(c) {
     for (const r of (await db.prepare("SELECT SUBSTR(created_at,1,10) d, SUM(total) t FROM orders WHERE status<>'cancelled' AND created_at>=? GROUP BY SUBSTR(created_at,1,10)").bind(Object.keys(days)[0]).all()).results) if (r.d in days) days[r.d] = r.t;
     const max = Math.max(1, ...Object.values(days));
     const tile = (href, ic, color, big, label, dot = 0) => `<a class="tile" href="${href}" style="--tc:${color}">${dot ? `<span class="dot">${dot}</span>` : ''}<span class="ti">${icon(ic, 24)}</span><b>${big}</b><small>${esc(label)}</small></a>`;
-    return A('لوحة التحكم', `<h2>أهلا بيكي</h2><div class="tiles">${tile('/admin/reports', 'money', '#16a34a', money(salesToday), 'مبيعات اليوم')}${tile('/admin/reports', 'eye', '#0ea5e9', visits, 'زوار اليوم')}${tile('/admin/orders', 'list', '#f59e0b', newOrders, 'طلبات جديدة', newOrders)}${tile('/admin/returns', 'return', '#dc2626', pendingRet, 'مرتجعات منتظرة', pendingRet)}${tile('/admin/reports', 'chart', '#4f46e5', money(salesAll - retAll), 'صافي المبيعات (بعد المرتجعات)')}${tile('/admin/drivers', 'truck', '#0d9488', openDeliv, 'طلبات عند المندوبين')}${tile('/admin/products', 'box', '#7c3aed', products, 'منتجات' + (low ? ` (${low} مخزونها قليل)` : ''), low)}</div><div class="box"><h3>مبيعات آخر 7 أيام</h3><div class="bars">${Object.entries(days).map(([d, v]) => `<div><span>${v > 0 ? Math.round(v).toLocaleString('en-US') : ''}</span><i style="height:${Math.max(2, Math.round((v / max) * 100))}%"></i><span>${d.slice(5)}</span></div>`).join('')}</div></div><h3>الأقسام</h3><div class="tiles">${tile('/admin/products', 'box', '#7c3aed', '', 'المنتجات')}${tile('/admin/categories', 'grid', '#0ea5e9', '', 'الأقسام')}${tile('/admin/orders', 'list', '#f59e0b', '', 'الطلبات')}${tile('/admin/returns', 'return', '#dc2626', '', 'المرتجعات')}${tile('/admin/drivers', 'users', '#0d9488', '', 'الموظفين والمندوبين')}${tile('/admin/boxes', 'image', '#ec4899', '', 'اللافتات الملونة')}${tile('/admin/settings', 'sliders', '#64748b', '', 'الشكل والإعدادات')}${tile('/admin/payments', 'card', '#16a34a', '', 'الدفع والتواصل')}${tile('/admin/account', 'shield', '#4f46e5', '', 'حسابي')}</div>`);
+    return A('لوحة التحكم', `<h2>أهلا بيكي</h2><div class="tiles">${tile('/admin/reports', 'money', '#16a34a', money(salesToday), 'مبيعات اليوم')}${tile('/admin/reports', 'eye', '#0ea5e9', visits, 'زوار اليوم')}${tile('/admin/orders', 'list', '#f59e0b', newOrders, 'طلبات جديدة', newOrders)}${tile('/admin/returns', 'return', '#dc2626', pendingRet, 'مرتجعات منتظرة', pendingRet)}${tile('/admin/reports', 'chart', '#4f46e5', money(salesAll - retAll), 'صافي المبيعات (بعد المرتجعات)')}${tile('/admin/drivers', 'truck', '#0d9488', openDeliv, 'طلبات عند المندوبين')}${tile('/admin/products', 'box', '#7c3aed', products, 'منتجات' + (low ? ` (${low} مخزونها قليل)` : ''), low)}</div><div class="box"><h3>مبيعات آخر 7 أيام</h3><div class="bars">${Object.entries(days).map(([d, v]) => `<div><span>${v > 0 ? Math.round(v).toLocaleString('en-US') : ''}</span><i style="height:${Math.max(2, Math.round((v / max) * 100))}%"></i><span>${d.slice(5)}</span></div>`).join('')}</div></div><h3>الأقسام</h3><div class="tiles">${tile('/admin/products', 'box', '#7c3aed', '', 'المنتجات')}${tile('/admin/categories', 'grid', '#0ea5e9', '', 'الأقسام')}${tile('/admin/orders', 'list', '#f59e0b', '', 'الطلبات')}${tile('/admin/returns', 'return', '#dc2626', '', 'المرتجعات')}${tile('/admin/drivers', 'users', '#0d9488', '', 'الموظفين والمندوبين')}${tile('/admin/boxes', 'image', '#ec4899', '', 'اللافتات الملونة')}${tile('/admin/settings', 'sliders', '#64748b', '', 'الشكل والإعدادات')}${tile('/admin/payments', 'card', '#16a34a', '', 'الدفع والتواصل')}${tile('/admin/account', 'shield', '#4f46e5', '', 'حسابي')}</div><div class="box"><h3>نسخة احتياطية</h3><p class="muted">بتنزّل كل بيانات المتجر (المنتجات، الطلبات، العملاء، المرتجعات، الإعدادات...) في ملف واحد على جهازك، تقدر تحتفظي بيه.</p><a class="btn" href="/admin/backup?k=${esc(sess.csrf)}">تنزيل نسخة احتياطية</a></div>`);
   }
 
   // ----- حسابي -----
@@ -1111,12 +1203,14 @@ async function admin(c) {
           cv[kind] = v;
         }
         const payments = str(form.get('payments'), 1000), sort = parseInt(form.get('sort_order') || '0') || 0, active = form.get('active') ? 1 : 0;
+        const imgR = IMG_RATIOS[String(form.get('img_ratio') || '')] ? String(form.get('img_ratio')) : 'square';
+        const imgF = IMG_FITS[String(form.get('img_fit') || '')] ? String(form.get('img_fit')) : 'cover';
         if (id) {
-          await db.prepare('UPDATE shops SET name=?,phone=?,whatsapp=?,telegram=?,facebook=?,email=?,payments=?,sort_order=?,active=? WHERE id=?').bind(name, cv.phone, cv.whatsapp, cv.telegram, cv.facebook, cv.email, payments, sort, active, id).run();
+          await db.prepare('UPDATE shops SET name=?,phone=?,whatsapp=?,telegram=?,facebook=?,email=?,payments=?,sort_order=?,active=?,img_ratio=?,img_fit=? WHERE id=?').bind(name, cv.phone, cv.whatsapp, cv.telegram, cv.facebook, cv.email, payments, sort, active, imgR, imgF, id).run();
           if (data) await db.prepare('UPDATE shops SET image_data=?, image_url=NULL, img_v=img_v+1 WHERE id=?').bind(data, id).run();
           else if (imageUrl) await db.prepare('UPDATE shops SET image_url=?, image_data=NULL, img_v=img_v+1 WHERE id=?').bind(imageUrl, id).run();
         } else {
-          await db.prepare('INSERT INTO shops (name,phone,whatsapp,telegram,facebook,email,payments,sort_order,active,image_url,image_data,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(name, cv.phone, cv.whatsapp, cv.telegram, cv.facebook, cv.email, payments, sort, active, data ? null : imageUrl || null, data || null, cairoNow()).run();
+          await db.prepare('INSERT INTO shops (name,phone,whatsapp,telegram,facebook,email,payments,sort_order,active,image_url,image_data,created_at,img_ratio,img_fit) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)').bind(name, cv.phone, cv.whatsapp, cv.telegram, cv.facebook, cv.email, payments, sort, active, data ? null : imageUrl || null, data || null, cairoNow(), imgR, imgF).run();
         }
         return back('/admin/shops', 'تم حفظ المتجر.');
       } catch (e) { err = e.message; }
@@ -1124,7 +1218,7 @@ async function admin(c) {
     const eid = parseInt(url.searchParams.get('edit') || '0');
     const ed = eid ? await db.prepare('SELECT * FROM shops WHERE id=?').bind(eid).first() : null;
     const rows = (await db.prepare('SELECT s.*, (SELECT COUNT(*) FROM products p WHERE p.shop_id=s.id) AS pc FROM shops s ORDER BY s.sort_order, s.id').all()).results;
-    return A('المتاجر', `<h2>المتاجر</h2><div class="box"><h3>${ed ? 'تعديل متجر' : 'إضافة متجر'}</h3>${err ? notice(err) : ''}<form method="post" id="shf">${csrf}<input type="hidden" name="id" value="${ed ? ed.id : 0}"><input type="hidden" name="image_data" id="shdata"><div class="two"><div><label>اسم المتجر</label><input name="name" required value="${esc(ed?.name)}"><label>ترتيب الظهور (الأصغر الأول)</label><input type="number" name="sort_order" value="${esc(ed ? ed.sort_order : 0)}" style="width:110px"><label style="font-weight:normal"><input type="checkbox" name="active" style="width:auto" ${!ed || ed.active ? 'checked' : ''}> متجر شغال وظاهر</label><label>صورة المتجر من جهازك</label><input type="file" id="shfile" accept="image/*"><div class="muted" id="shst"></div><label>أو لينك صورة (لو ما اخترتيش ملف)</label><input name="image_url" dir="ltr" placeholder="https://..." value="${esc(ed?.image_url)}"></div><div><label>واتساب</label><input name="whatsapp" dir="ltr" value="${esc(ed?.whatsapp)}" placeholder="201012345678"><label>تيليجرام</label><input name="telegram" dir="ltr" value="${esc(ed?.telegram)}" placeholder="username"><label>فيسبوك</label><input name="facebook" dir="ltr" value="${esc(ed?.facebook)}" placeholder="https://facebook.com/..."><label>البريد الإلكتروني</label><input name="email" dir="ltr" value="${esc(ed?.email)}"><label>اتصال</label><input name="phone" dir="ltr" value="${esc(ed?.phone)}"></div></div><label>أرقام الدفع بتاعة المتجر (كل رقم في سطر، مثال: فودافون كاش: 01012345678)</label><textarea name="payments" rows="3">${esc(ed?.payments)}</textarea><p class="muted">لو المتجر ده له أرقام دفع، هتظهر للعميل بدل الأرقام العامة وقت إتمام الطلب.</p><p><button>حفظ</button> ${ed ? '<a class="btn gray" href="/admin/shops">إلغاء</a>' : ''}</p></form></div>${IMG_JS('shf', 'shfile', 'shdata', 'shst', 1000)}<div class="tbl-wrap"><table><tr><th></th><th>الاسم</th><th>المنتجات</th><th>أرقام الدفع</th><th>الحالة</th><th></th></tr>${rows.map((r) => `<tr><td><img class="thumb" src="${esc(shopImg(r) || '/noimg.svg')}" alt=""></td><td>${esc(r.name)}</td><td>${r.pc}</td><td>${shopPays(r).length}</td><td>${r.active ? 'شغال' : 'مخفي'}</td><td><a class="btn sm gray" href="/admin/shops?edit=${r.id}">تعديل</a> ${lnk('shop', r.id)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لسه مفيش متاجر.</td></tr>'}</table></div>`);
+    return A('المتاجر', `<h2>المتاجر</h2><div class="box"><h3>${ed ? 'تعديل متجر' : 'إضافة متجر'}</h3>${err ? notice(err) : ''}<form method="post" id="shf">${csrf}<input type="hidden" name="id" value="${ed ? ed.id : 0}"><input type="hidden" name="image_data" id="shdata"><div class="two"><div><label>اسم المتجر</label><input name="name" required value="${esc(ed?.name)}"><label>ترتيب الظهور (الأصغر الأول)</label><input type="number" name="sort_order" value="${esc(ed ? ed.sort_order : 0)}" style="width:110px"><label style="font-weight:normal"><input type="checkbox" name="active" style="width:auto" ${!ed || ed.active ? 'checked' : ''}> متجر شغال وظاهر</label><label>صورة المتجر من جهازك</label><input type="file" id="shfile" accept="image/*"><div class="muted" id="shst"></div><label>أو لينك صورة (لو ما اخترتيش ملف)</label><input name="image_url" id="shurl" dir="ltr" placeholder="https://..." value="${esc(ed?.image_url)}">${imgPrevBox('shprev', ed ? shopImg(ed) : '')}<div class="two"><div><label>طريقة عرض الصورة</label><select name="img_ratio">${imgOpts(ed, 'ratio')}</select></div><div><label>ملء الإطار</label><select name="img_fit">${imgOpts(ed, 'fit')}</select></div></div></div><div><label>واتساب</label><input name="whatsapp" dir="ltr" value="${esc(ed?.whatsapp)}" placeholder="201012345678"><label>تيليجرام</label><input name="telegram" dir="ltr" value="${esc(ed?.telegram)}" placeholder="username"><label>فيسبوك</label><input name="facebook" dir="ltr" value="${esc(ed?.facebook)}" placeholder="https://facebook.com/..."><label>البريد الإلكتروني</label><input name="email" dir="ltr" value="${esc(ed?.email)}"><label>اتصال</label><input name="phone" dir="ltr" value="${esc(ed?.phone)}"></div></div><label>أرقام الدفع بتاعة المتجر (كل رقم في سطر، مثال: فودافون كاش: 01012345678)</label><textarea name="payments" rows="3">${esc(ed?.payments)}</textarea><p class="muted">لو المتجر ده له أرقام دفع، هتظهر للعميل بدل الأرقام العامة وقت إتمام الطلب.</p><p><button>حفظ</button> ${ed ? '<a class="btn gray" href="/admin/shops">إلغاء</a>' : ''}</p></form></div>${IMG_JS('shf', 'shfile', 'shdata', 'shst', 1000, 'shprev', 'shurl')}<div class="tbl-wrap"><table><tr><th></th><th>الاسم</th><th>المنتجات</th><th>أرقام الدفع</th><th>الحالة</th><th></th></tr>${rows.map((r) => `<tr><td><img class="thumb" src="${esc(shopImg(r) || '/noimg.svg')}" alt=""></td><td>${esc(r.name)}</td><td>${r.pc}</td><td>${shopPays(r).length}</td><td>${r.active ? 'شغال' : 'مخفي'}</td><td><a class="btn sm gray" href="/admin/shops?edit=${r.id}">تعديل</a> ${lnk('shop', r.id)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لسه مفيش متاجر.</td></tr>'}</table></div>`);
   }
 
   // ----- المنتجات -----
@@ -1138,23 +1232,25 @@ async function admin(c) {
         if (!name || !(price >= 0)) throw new Error('اكتبي اسم المنتج وسعر صحيح.');
         const cat = parseInt(form.get('category_id') || '0') || null, active = form.get('active') ? 1 : 0, desc = str(form.get('description'), 2000);
         const shopId = parseInt(form.get('shop_id') || '0') || null;
+        const imgR = IMG_RATIOS[String(form.get('img_ratio') || '')] ? String(form.get('img_ratio')) : 'square';
+        const imgF = IMG_FITS[String(form.get('img_fit') || '')] ? String(form.get('img_fit')) : 'cover';
         const imageUrl = str(form.get('image_url'), 500), data = String(form.get('image_data') || '');
         if (imageUrl && !urlOk(imageUrl)) throw new Error('لينك الصورة لازم يبدأ بـ http أو https.');
         if (data && !dataImgOk(data)) throw new Error('الصورة كبيرة أو نوعها مش مدعوم (JPG/PNG/WEBP).');
         if (id) {
-          await db.prepare('UPDATE products SET name=?,description=?,price=?,stock=?,category_id=?,active=?,shop_id=? WHERE id=?').bind(name, desc, price, stock, cat, active, shopId, id).run();
+          await db.prepare('UPDATE products SET name=?,description=?,price=?,stock=?,category_id=?,active=?,shop_id=?,img_ratio=?,img_fit=? WHERE id=?').bind(name, desc, price, stock, cat, active, shopId, imgR, imgF, id).run();
           if (data) await db.prepare('UPDATE products SET image_data=?, image_url=NULL, img_v=img_v+1 WHERE id=?').bind(data, id).run();
           else if (imageUrl) await db.prepare('UPDATE products SET image_url=?, image_data=NULL, img_v=img_v+1 WHERE id=?').bind(imageUrl, id).run();
-        } else await db.prepare('INSERT INTO products (name,description,price,stock,category_id,active,image_url,image_data,created_at,shop_id) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(name, desc, price, stock, cat, active, data ? null : imageUrl || null, data || null, cairoNow(), shopId).run();
+        } else await db.prepare('INSERT INTO products (name,description,price,stock,category_id,active,image_url,image_data,created_at,shop_id,img_ratio,img_fit) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').bind(name, desc, price, stock, cat, active, data ? null : imageUrl || null, data || null, cairoNow(), shopId, imgR, imgF).run();
         return back('/admin/products', 'تم حفظ المنتج.');
       } catch (e) { err = e.message; }
     }
     const eid = parseInt(url.searchParams.get('edit') || '0');
-    const ed = eid ? await db.prepare('SELECT id,name,description,price,stock,category_id,active,image_url,shop_id FROM products WHERE id=?').bind(eid).first() : null;
+    const ed = eid ? await db.prepare("SELECT id,name,description,price,stock,category_id,active,image_url,shop_id,img_v,img_ratio,img_fit,(image_data IS NOT NULL AND image_data<>'') AS has_img FROM products WHERE id=?").bind(eid).first() : null;
     const cats = (await db.prepare('SELECT * FROM categories ORDER BY name').all()).results;
     const shopsL = (await db.prepare('SELECT id,name FROM shops ORDER BY sort_order, id').all()).results;
     const rows = (await db.prepare(`SELECT p.id,p.name,p.price,p.stock,p.active,p.image_url,p.img_v,(p.image_data IS NOT NULL AND p.image_data<>'') AS has_img,k.name cname,s.name sname FROM products p LEFT JOIN categories k ON k.id=p.category_id LEFT JOIN shops s ON s.id=p.shop_id ORDER BY p.id DESC`).all()).results;
-    return A('المنتجات', `<h2>المنتجات</h2><div class="box"><h3>${ed ? 'تعديل منتج' : 'إضافة منتج'}</h3>${err ? notice(err) : ''}<form method="post" id="pf">${csrf}<input type="hidden" name="id" value="${ed ? ed.id : 0}"><input type="hidden" name="image_data" id="imgdata"><div class="two"><div><label>اسم المنتج</label><input name="name" required value="${esc(ed?.name)}"><label>السعر (ج.م)</label><input name="price" required dir="ltr" value="${esc(ed?.price)}"><label>الكمية بالمخزن</label><input type="number" name="stock" min="0" value="${esc(ed ? ed.stock : 10)}"></div><div><label>القسم</label><select name="category_id"><option value="">بدون قسم</option>${cats.map((k) => `<option value="${k.id}" ${ed?.category_id === k.id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select><label>المتجر</label><select name="shop_id">${shopsL.map((sp) => `<option value="${sp.id}" ${(ed ? ed.shop_id : (shopsL[0] && shopsL[0].id)) === sp.id ? 'selected' : ''}>${esc(sp.name)}</option>`).join('')}</select><label>صورة من جهازك</label><input type="file" id="imgfile" accept="image/*"><div class="muted" id="imgst"></div><label>أو لينك صورة (لو ما اخترتيش ملف)</label><input name="image_url" dir="ltr" placeholder="https://..." value="${esc(ed?.image_url)}"><label style="font-weight:normal"><input type="checkbox" name="active" style="width:auto" ${!ed || ed.active ? 'checked' : ''}> ظاهر في المتجر</label></div></div><label>الوصف</label><textarea name="description" rows="3">${esc(ed?.description)}</textarea><p><button>حفظ</button> ${ed ? '<a class="btn gray" href="/admin/products">إلغاء</a>' : ''}</p></form></div>${IMG_JS('pf', 'imgfile', 'imgdata', 'imgst', 1000)}<div class="tbl-wrap"><table><tr><th></th><th>الاسم</th><th>القسم</th><th>المتجر</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th></th></tr>${rows.map((r) => `<tr><td><img class="thumb" src="${esc(imgSrc(r))}" alt=""></td><td>${esc(r.name)}</td><td>${esc(r.cname || '-')}</td><td>${esc(r.sname || '-')}</td><td>${money(r.price)}</td><td>${r.stock}</td><td>${r.active ? 'ظاهر' : 'مخفي'}</td><td><a class="btn sm gray" href="/admin/products?edit=${r.id}">تعديل</a> ${lnk('product', r.id)}</td></tr>`).join('')}</table></div>`);
+    return A('المنتجات', `<h2>المنتجات</h2><div class="box"><h3>${ed ? 'تعديل منتج' : 'إضافة منتج'}</h3>${err ? notice(err) : ''}<form method="post" id="pf">${csrf}<input type="hidden" name="id" value="${ed ? ed.id : 0}"><input type="hidden" name="image_data" id="imgdata"><div class="two"><div><label>اسم المنتج</label><input name="name" required value="${esc(ed?.name)}"><label>السعر (ج.م)</label><input name="price" required dir="ltr" value="${esc(ed?.price)}"><label>الكمية بالمخزن</label><input type="number" name="stock" min="0" value="${esc(ed ? ed.stock : 10)}"></div><div><label>القسم</label><select name="category_id"><option value="">بدون قسم</option>${cats.map((k) => `<option value="${k.id}" ${ed?.category_id === k.id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select><label>المتجر</label><select name="shop_id">${shopsL.map((sp) => `<option value="${sp.id}" ${(ed ? ed.shop_id : (shopsL[0] && shopsL[0].id)) === sp.id ? 'selected' : ''}>${esc(sp.name)}</option>`).join('')}</select><label>صورة من جهازك</label><input type="file" id="imgfile" accept="image/*"><div class="muted" id="imgst"></div><label>أو لينك صورة (لو ما اخترتيش ملف)</label><input name="image_url" id="imgurl" dir="ltr" placeholder="https://..." value="${esc(ed?.image_url)}">${imgPrevBox('imgprev', ed ? imgSrc(ed) : '')}<div class="two"><div><label>طريقة عرض الصورة</label><select name="img_ratio">${imgOpts(ed, 'ratio')}</select></div><div><label>ملء الإطار</label><select name="img_fit">${imgOpts(ed, 'fit')}</select></div></div><label style="font-weight:normal"><input type="checkbox" name="active" style="width:auto" ${!ed || ed.active ? 'checked' : ''}> ظاهر في المتجر</label></div></div><label>الوصف</label><textarea name="description" rows="3">${esc(ed?.description)}</textarea><p><button>حفظ</button> ${ed ? '<a class="btn gray" href="/admin/products">إلغاء</a>' : ''}</p></form></div>${IMG_JS('pf', 'imgfile', 'imgdata', 'imgst', 1000, 'imgprev', 'imgurl')}<div class="tbl-wrap"><table><tr><th></th><th>الاسم</th><th>القسم</th><th>المتجر</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th></th></tr>${rows.map((r) => `<tr><td><img class="thumb" src="${esc(imgSrc(r))}" alt=""></td><td>${esc(r.name)}</td><td>${esc(r.cname || '-')}</td><td>${esc(r.sname || '-')}</td><td>${money(r.price)}</td><td>${r.stock}</td><td>${r.active ? 'ظاهر' : 'مخفي'}</td><td><a class="btn sm gray" href="/admin/products?edit=${r.id}">تعديل</a> ${lnk('product', r.id)}</td></tr>`).join('')}</table></div>`);
   }
 
   // ----- الطلبات -----
@@ -1263,7 +1359,7 @@ async function admin(c) {
       } catch (e) { err = e.message; }
     }
     const v = (k, d = '') => esc(setting(c, k, d)); const lg = setting(c, 'logo');
-    return A('الشكل والإعدادات', `<h2>الشكل والإعدادات</h2>${err ? notice(err) : ''}<form method="post" id="sf">${csrf}<input type="hidden" name="logo_data" id="logodata"><div class="box"><h3>اسم المتجر والبحث في جوجل</h3><label>اسم المتجر</label><input name="store_name" required value="${v('store_name', sname(c))}"><label>جملة تعريفية قصيرة (تظهر في عنوان الصفحة)</label><input name="tagline" value="${v('tagline')}" placeholder="مثال: متجر جلورا ستور للإلكترونيات"><label>وصف المتجر لمحركات البحث (حتى 300 حرف)</label><textarea name="seo_description" rows="2">${v('seo_description')}</textarea><label>كلمات مفتاحية (مفصولة بفاصلة)</label><input name="seo_keywords" value="${v('seo_keywords')}" placeholder="متجر جلورا ستور, متجر إلكتروني"><p class="muted">ملحوظة: ده بيساعد جوجل يفهم الموقع، بس ما بيضمنش الظهور أو الترتيب.</p></div><div class="box"><h3>الألوان والشكل</h3><div class="two"><div><label>اللون الأساسي (الأزرار والروابط)</label><input type="color" name="c_primary" value="${v('c_primary', '#5b3df5')}"><label>لون الخلفية</label><input type="color" name="c_bg" value="${v('c_bg', '#f6f7fb')}"></div><div><label>لون الشريط العلوي</label><input type="color" name="c_head" value="${v('c_head', '#ffffff')}"><label>لون النص</label><input type="color" name="c_text" value="${v('c_text', '#1f2430')}"></div></div><label>استدارة الزوايا (0 إلى 30)</label><input type="number" name="radius" min="0" max="30" value="${v('radius', '12')}" style="width:100px"></div><div class="box"><h3>الصورة الرئيسية في أول الصفحة (Hero)</h3><label style="font-weight:normal"><input type="checkbox" name="hero_on" style="width:auto" ${setting(c, 'hero_on', '1') === '1' ? 'checked' : ''}> إظهار الصورة الرئيسية</label><label>العنوان</label><input name="hero_title" value="${v('hero_title')}" placeholder="أهلا بيك في ${esc(sname(c))}"><label>النص</label><input name="hero_text" value="${v('hero_text')}"><label>نص الزر</label><input name="hero_btn_text" value="${v('hero_btn_text')}" placeholder="تسوق الآن"></div><div class="box"><h3>زر دخول الإدارة</h3><label style="font-weight:normal"><input type="checkbox" name="show_admin_link" style="width:auto" ${setting(c, 'show_admin_link', '1') === '1' ? 'checked' : ''}> إظهار زر "دخول الإدارة" أسفل الصفحة الرئيسية</label><p class="muted">لو أخفيتيه، تقدري تدخلي من الرابط المباشر <span dir="ltr">${esc(url.origin)}/admin</span> (احفظيه). إخفاء الزر مش بيغني عن كلمة السر القوية.</p></div><div class="box"><h3>الشعار</h3>${lg ? `<p><img class="logo" style="height:60px" src="${esc(lg.startsWith('data:') ? '/logo?v=' + lg.length : lg)}" alt=""></p>` : ''}<label>رفع شعار من جهازك</label><input type="file" id="logofile" accept="image/*"><div class="muted" id="logost"></div><label>أو لينك شعار</label><input name="logo_url" dir="ltr" placeholder="https://..."><label style="font-weight:normal"><input type="checkbox" name="remove_logo" value="1" style="width:auto"> إزالة الشعار الحالي</label></div><p><button>حفظ</button></p></form>${IMG_JS('sf', 'logofile', 'logodata', 'logost', 300)}`);
+    return A('الشكل والإعدادات', `<h2>الشكل والإعدادات</h2>${err ? notice(err) : ''}<form method="post" id="sf">${csrf}<input type="hidden" name="logo_data" id="logodata"><div class="box"><h3>اسم المتجر والبحث في جوجل</h3><label>اسم المتجر</label><input name="store_name" required value="${v('store_name', sname(c))}"><label>جملة تعريفية قصيرة (تظهر في عنوان الصفحة)</label><input name="tagline" value="${v('tagline')}" placeholder="مثال: متجر جلورا ستور للإلكترونيات"><label>وصف المتجر لمحركات البحث (حتى 300 حرف)</label><textarea name="seo_description" rows="2">${v('seo_description')}</textarea><label>كلمات مفتاحية (مفصولة بفاصلة)</label><input name="seo_keywords" value="${v('seo_keywords')}" placeholder="متجر جلورا ستور, متجر إلكتروني"><p class="muted">ملحوظة: ده بيساعد جوجل يفهم الموقع، بس ما بيضمنش الظهور أو الترتيب.</p></div><div class="box"><h3>الألوان والشكل</h3><div class="two"><div><label>اللون الأساسي (الأزرار والروابط)</label><input type="color" name="c_primary" value="${v('c_primary', '#5b3df5')}"><label>لون الخلفية</label><input type="color" name="c_bg" value="${v('c_bg', '#f6f7fb')}"></div><div><label>لون الشريط العلوي</label><input type="color" name="c_head" value="${v('c_head', '#ffffff')}"><label>لون النص</label><input type="color" name="c_text" value="${v('c_text', '#1f2430')}"></div></div><label>استدارة الزوايا (0 إلى 30)</label><input type="number" name="radius" min="0" max="30" value="${v('radius', '12')}" style="width:100px"></div><div class="box"><h3>الصورة الرئيسية في أول الصفحة (Hero)</h3><label style="font-weight:normal"><input type="checkbox" name="hero_on" style="width:auto" ${setting(c, 'hero_on', '1') === '1' ? 'checked' : ''}> إظهار الصورة الرئيسية</label><label>العنوان</label><input name="hero_title" value="${v('hero_title')}" placeholder="أهلا بيك في ${esc(sname(c))}"><label>النص</label><input name="hero_text" value="${v('hero_text')}"><label>نص الزر</label><input name="hero_btn_text" value="${v('hero_btn_text')}" placeholder="تسوق الآن"></div><div class="box"><h3>زر دخول الإدارة</h3><label style="font-weight:normal"><input type="checkbox" name="show_admin_link" style="width:auto" ${setting(c, 'show_admin_link', '1') === '1' ? 'checked' : ''}> إظهار زر "دخول الإدارة" أسفل الصفحة الرئيسية</label><p class="muted">لو أخفيتيه، تقدري تدخلي من الرابط المباشر <span dir="ltr">${esc(url.origin)}/admin</span> (احفظيه). إخفاء الزر مش بيغني عن كلمة السر القوية.</p></div><div class="box"><h3>الشعار</h3>${lg ? `<p><img class="logo" style="height:60px" src="${esc(lg.startsWith('data:') ? '/logo?v=' + lg.length : lg)}" alt=""></p>` : ''}<label>رفع شعار من جهازك</label><input type="file" id="logofile" accept="image/*"><div class="muted" id="logost"></div><label>أو لينك شعار</label><input name="logo_url" id="logourl" dir="ltr" placeholder="https://...">${imgPrevBox('logoprev', lg ? (lg.startsWith('data:') ? '/logo?v=' + lg.length : lg) : '')}<label style="font-weight:normal"><input type="checkbox" name="remove_logo" value="1" style="width:auto"> إزالة الشعار الحالي</label></div><p><button>حفظ</button></p></form>${IMG_JS('sf', 'logofile', 'logodata', 'logost', 300, 'logoprev', 'logourl')}`);
   }
 
   // ----- الدفع والتواصل -----
